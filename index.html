@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Bar Slide Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- タイトル画面 -->
+        <div id="title-screen" class="screen">
+            <h1>🍸 Bar Slide Master</h1>
+            <p>マスターになって、グラスをピタリと届けよう!</p>
+            <div class="info-box">
+                <p>⚠️ 障害物に注意!</p>
+                <p>🦘 スライド中にジャンプボタンでジャンプ!</p>
+                <p>🎵 音が出ます</p>
+            </div>
+            <button id="start-btn" class="btn">ゲームスタート</button>
+        </div>
+
+        <!-- 注文シーン -->
+        <div id="order-screen" class="screen" style="display:none;">
+            <div class="scene-container">
+                <div class="character-box">
+                    <div class="character">👨</div>
+                    <p class="character-name">男性客</p>
+                </div>
+                <div class="dialogue-box">
+                    <p class="dialogue-text" id="order-text">「マスター、あの女性にドリンクを!」</p>
+                </div>
+                <button id="accept-order-btn" class="btn">了解しました!</button>
+            </div>
+        </div>
+
+        <!-- 準備シーン -->
+        <div id="prepare-screen" class="screen" style="display:none;">
+            <div class="scene-container">
+                <div class="character-box">
+                    <div class="character">👨‍🍳</div>
+                    <p class="character-name">マスター(あなた)</p>
+                </div>
+                <div class="dialogue-box">
+                    <p class="dialogue-text">「お任せください!」</p>
+                    <p class="dialogue-text small" id="obstacle-warning"></p>
+                </div>
+                <div class="glass-prepare">🍸</div>
+                <button id="ready-btn" class="btn">スライド開始!</button>
+            </div>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div id="game-screen" class="screen" style="display:none;">
+            <div id="status-bar">
+                <div>Stage: <span id="stage-num">1</span></div>
+                <div>Score: <span id="score">0</span></div>
+            </div>
+            
+            <canvas id="game-canvas"></canvas>
+            
+            <div id="power-gauge-container">
+                <div id="power-gauge-label">パワー</div>
+                <div id="power-gauge-bar">
+                    <div id="power-gauge-fill"></div>
+                </div>
+                <div id="power-value">0%</div>
+            </div>
+
+            <div id="button-container">
+                <button id="slide-btn" class="btn game-btn">長押ししてスライド!</button>
+                <button id="jump-btn" class="btn game-btn jump-btn" style="display:none;">ジャンプ! 🦘</button>
+            </div>
+        </div>
+
+        <!-- 結果画面 -->
+        <div id="result-screen" class="screen" style="display:none;">
+            <div class="result-container">
+                <h2 id="result-title"></h2>
+                <div id="result-emoji"></div>
+                <div class="dialogue-box">
+                    <p class="dialogue-text" id="result-message"></p>
+                </div>
+                <div id="score-display">
+                    <p>獲得ポイント: <span id="points-earned">0</span></p>
+                    <p>合計スコア: <span id="total-score">0</span></p>
+                </div>
+                <button id="next-btn" class="btn">次のお客様へ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
